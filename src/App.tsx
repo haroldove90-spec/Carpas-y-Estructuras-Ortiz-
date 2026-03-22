@@ -92,7 +92,7 @@ const Navbar = ({
             </span>
           </div>
 
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             {currentView === 'client' ? (
               <>
                 <a href="#inicio" className="text-sm font-medium hover:text-blue-400 transition-colors">Inicio</a>
@@ -178,7 +178,7 @@ const Navbar = ({
             </div>
           </div>
 
-          <div className="md:hidden flex items-center space-x-4">
+          <div className="lg:hidden flex items-center space-x-4">
             {currentView === 'admin' && (
               <div className="relative">
                 <button onClick={() => setShowNotifs(!showNotifs)} className="relative p-2 hover:bg-white/5 rounded-full transition-colors">
@@ -194,56 +194,59 @@ const Navbar = ({
           </div>
         </div>
       </div>
-
-      {/* Bottom Navigation for Mobile */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-lg border-t border-white/10 z-50 px-6 py-3 pb-6">
-        <div className="flex justify-between items-center">
-          {currentView === 'client' ? (
-            <>
-              <a href="#inicio" className="flex flex-col items-center space-y-1 text-slate-400 hover:text-blue-500 transition-colors">
-                <Tent size={20} />
-                <span className="text-[10px] font-bold uppercase tracking-tighter">Inicio</span>
-              </a>
-              <a href="#servicios" className="flex flex-col items-center space-y-1 text-slate-400 hover:text-blue-500 transition-colors">
-                <Warehouse size={20} />
-                <span className="text-[10px] font-bold uppercase tracking-tighter">Servicios</span>
-              </a>
-              <a href="#agenda" className="flex flex-col items-center space-y-1 text-slate-400 hover:text-blue-500 transition-colors">
-                <CalendarIcon size={20} />
-                <span className="text-[10px] font-bold uppercase tracking-tighter">Agenda</span>
-              </a>
-              <button onClick={() => setView('admin')} className="flex flex-col items-center space-y-1 text-blue-400">
-                <LayoutDashboard size={20} />
-                <span className="text-[10px] font-bold uppercase tracking-tighter">Admin</span>
-              </button>
-            </>
-          ) : (
-            <>
-              <button onClick={() => setAdminTab('dashboard')} className={`flex flex-col items-center space-y-1 transition-colors ${adminTab === 'dashboard' ? 'text-blue-500' : 'text-slate-400'}`}>
-                <TrendingUp size={20} />
-                <span className="text-[10px] font-bold uppercase tracking-tighter">Panel</span>
-              </button>
-              <button onClick={() => setAdminTab('rentas')} className={`flex flex-col items-center space-y-1 transition-colors ${adminTab === 'rentas' ? 'text-blue-500' : 'text-slate-400'}`}>
-                <Package size={20} />
-                <span className="text-[10px] font-bold uppercase tracking-tighter">Rentas</span>
-              </button>
-              <button onClick={() => setAdminTab('agenda')} className={`flex flex-col items-center space-y-1 transition-colors ${adminTab === 'agenda' ? 'text-blue-500' : 'text-slate-400'}`}>
-                <CalendarIcon size={20} />
-                <span className="text-[10px] font-bold uppercase tracking-tighter">Agenda</span>
-              </button>
-              <button onClick={() => setAdminTab('clientes')} className={`flex flex-col items-center space-y-1 transition-colors ${adminTab === 'clientes' ? 'text-blue-500' : 'text-slate-400'}`}>
-                <Users size={20} />
-                <span className="text-[10px] font-bold uppercase tracking-tighter">Clientes</span>
-              </button>
-              <button onClick={() => setView('client')} className="flex flex-col items-center space-y-1 text-red-400">
-                <LogOut size={20} />
-                <span className="text-[10px] font-bold uppercase tracking-tighter">Salir</span>
-              </button>
-            </>
-          )}
-        </div>
-      </div>
     </nav>
+  );
+};
+
+const BottomNav = ({ setView, currentView, adminTab, setAdminTab }: { setView: (v: 'client' | 'admin') => void; currentView: 'client' | 'admin'; adminTab: string; setAdminTab: (t: string) => void }) => {
+  return (
+    <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-lg border-t border-white/10 z-50 px-6 py-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+      <div className="flex justify-between items-center">
+        {currentView === 'client' ? (
+          <>
+            <a href="#inicio" className="flex flex-col items-center space-y-1 text-slate-400 hover:text-blue-500 transition-colors">
+              <Tent size={20} />
+              <span className="text-[10px] font-bold uppercase tracking-tighter">Inicio</span>
+            </a>
+            <a href="#servicios" className="flex flex-col items-center space-y-1 text-slate-400 hover:text-blue-500 transition-colors">
+              <Warehouse size={20} />
+              <span className="text-[10px] font-bold uppercase tracking-tighter">Servicios</span>
+            </a>
+            <a href="#agenda" className="flex flex-col items-center space-y-1 text-slate-400 hover:text-blue-500 transition-colors">
+              <CalendarIcon size={20} />
+              <span className="text-[10px] font-bold uppercase tracking-tighter">Agenda</span>
+            </a>
+            <button onClick={() => setView('admin')} className="flex flex-col items-center space-y-1 text-blue-400">
+              <LayoutDashboard size={20} />
+              <span className="text-[10px] font-bold uppercase tracking-tighter">Admin</span>
+            </button>
+          </>
+        ) : (
+          <>
+            <button onClick={() => setAdminTab('dashboard')} className={`flex flex-col items-center space-y-1 transition-colors ${adminTab === 'dashboard' ? 'text-blue-500' : 'text-slate-400'}`}>
+              <TrendingUp size={20} />
+              <span className="text-[10px] font-bold uppercase tracking-tighter">Panel</span>
+            </button>
+            <button onClick={() => setAdminTab('rentas')} className={`flex flex-col items-center space-y-1 transition-colors ${adminTab === 'rentas' ? 'text-blue-500' : 'text-slate-400'}`}>
+              <Package size={20} />
+              <span className="text-[10px] font-bold uppercase tracking-tighter">Rentas</span>
+            </button>
+            <button onClick={() => setAdminTab('agenda')} className={`flex flex-col items-center space-y-1 transition-colors ${adminTab === 'agenda' ? 'text-blue-500' : 'text-slate-400'}`}>
+              <CalendarIcon size={20} />
+              <span className="text-[10px] font-bold uppercase tracking-tighter">Agenda</span>
+            </button>
+            <button onClick={() => setAdminTab('clientes')} className={`flex flex-col items-center space-y-1 transition-colors ${adminTab === 'clientes' ? 'text-blue-500' : 'text-slate-400'}`}>
+              <Users size={20} />
+              <span className="text-[10px] font-bold uppercase tracking-tighter">Clientes</span>
+            </button>
+            <button onClick={() => setView('client')} className="flex flex-col items-center space-y-1 text-red-400">
+              <LogOut size={20} />
+              <span className="text-[10px] font-bold uppercase tracking-tighter">Salir</span>
+            </button>
+          </>
+        )}
+      </div>
+    </div>
   );
 };
 
@@ -515,7 +518,7 @@ export default function App() {
         markAllAsRead={markAllAsRead}
       />
 
-      <main className="pb-20 md:pb-0">
+      <main className="pb-32 lg:pb-0">
         <AnimatePresence mode="wait">
           {view === 'client' ? (
             <motion.div key="client" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -528,7 +531,7 @@ export default function App() {
                 <div className="relative max-w-4xl z-10">
                   <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
                     <span className="text-blue-500 font-black tracking-[0.3em] uppercase text-sm mb-4 block">Excelencia en Eventos</span>
-                    <h1 className="text-5xl md:text-8xl font-black mb-8 leading-tight">Eventos que <br /><span className="text-blue-500">Inspiran.</span></h1>
+                    <h1 className="text-5xl lg:text-8xl font-black mb-8 leading-tight">Eventos que <br /><span className="text-blue-500">Inspiran.</span></h1>
                     <p className="text-xl text-slate-300 mb-12 max-w-2xl mx-auto font-medium">Carpas de lujo y estructuras industriales de primer nivel para los momentos más importantes de tu vida y negocio.</p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                       <a href="#agenda" className="w-full sm:w-auto bg-blue-600 px-12 py-5 rounded-2xl font-black text-lg hover:bg-blue-700 transition-all shadow-2xl shadow-blue-600/40">RESERVAR AHORA</a>
@@ -881,6 +884,13 @@ export default function App() {
           </div>
         </form>
       </Modal>
+
+      <BottomNav 
+        setView={setView} 
+        currentView={view} 
+        adminTab={adminTab} 
+        setAdminTab={setAdminTab} 
+      />
     </div>
   );
 }
