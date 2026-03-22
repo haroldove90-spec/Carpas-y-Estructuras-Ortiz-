@@ -131,66 +131,97 @@ const Navbar = ({
             )}
             
             <div className="flex items-center space-x-4 border-l border-white/10 pl-8">
-              {currentView === 'admin' && (
-                <div className="relative">
-                  <button onClick={() => setShowNotifs(!showNotifs)} className="relative p-2 hover:bg-white/5 rounded-full transition-colors">
-                    <Bell size={20} />
-                    {unreadCount > 0 && (
-                      <span className="absolute top-0 right-0 w-5 h-5 bg-red-500 text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-slate-950">
-                        {unreadCount}
-                      </span>
-                    )}
-                  </button>
-                  <AnimatePresence>
-                    {showNotifs && (
-                      <motion.div 
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        className="absolute right-0 mt-4 w-80 bg-white rounded-2xl shadow-2xl overflow-hidden text-slate-900 border border-slate-100"
-                      >
-                        <div className="p-4 bg-slate-50 border-b border-slate-100 flex justify-between items-center">
-                          <span className="font-bold">Notificaciones</span>
-                          <button onClick={markAllAsRead} className="text-xs text-blue-600 font-bold hover:underline">Marcar leídas</button>
-                        </div>
-                        <div className="max-h-96 overflow-y-auto">
-                          {notificaciones.length === 0 ? (
-                            <div className="p-8 text-center text-slate-400 text-sm">No hay notificaciones</div>
-                          ) : (
-                            notificaciones.map(n => (
-                              <div key={n.id} className={`p-4 border-b border-slate-50 flex space-x-3 ${!n.leida ? 'bg-blue-50/50' : ''}`}>
-                                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${n.tipo === 'nueva_renta' ? 'bg-blue-100 text-blue-600' : 'bg-emerald-100 text-emerald-600'}`}>
-                                  {n.tipo === 'nueva_renta' ? <Package size={14} /> : <CheckCircle2 size={14} />}
-                                </div>
-                                <div>
-                                  <p className="text-sm font-medium leading-tight">{n.mensaje}</p>
-                                  <p className="text-[10px] text-slate-400 mt-1">{format(new Date(n.fecha), 'PPp', { locale: es })}</p>
-                                </div>
-                              </div>
-                            ))
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:hidden flex items-center space-x-4">
-            {currentView === 'admin' && (
               <div className="relative">
                 <button onClick={() => setShowNotifs(!showNotifs)} className="relative p-2 hover:bg-white/5 rounded-full transition-colors">
                   <Bell size={20} />
                   {unreadCount > 0 && (
-                    <span className="absolute top-0 right-0 w-4 h-4 bg-red-500 text-[8px] font-bold flex items-center justify-center rounded-full border-2 border-slate-950">
+                    <span className="absolute top-0 right-0 w-5 h-5 bg-red-500 text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-slate-950">
                       {unreadCount}
                     </span>
                   )}
                 </button>
+                <AnimatePresence>
+                  {showNotifs && (
+                    <motion.div 
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 10 }}
+                      className="absolute right-0 mt-4 w-80 bg-white rounded-2xl shadow-2xl overflow-hidden text-slate-900 border border-slate-100"
+                    >
+                      <div className="p-4 bg-slate-50 border-b border-slate-100 flex justify-between items-center">
+                        <span className="font-bold">Notificaciones</span>
+                        <button onClick={markAllAsRead} className="text-xs text-blue-600 font-bold hover:underline">Marcar leídas</button>
+                      </div>
+                      <div className="max-h-[300px] overflow-y-auto">
+                        {notificaciones.length === 0 ? (
+                          <div className="p-8 text-center text-slate-400 text-sm">No hay notificaciones</div>
+                        ) : (
+                          notificaciones.map(n => (
+                            <div key={n.id} className={`p-4 border-b border-slate-50 flex space-x-3 ${!n.leida ? 'bg-blue-50/50' : ''}`}>
+                              <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${n.tipo === 'nueva_renta' ? 'bg-blue-100 text-blue-600' : 'bg-emerald-100 text-emerald-600'}`}>
+                                {n.tipo === 'nueva_renta' ? <Package size={14} /> : <CheckCircle2 size={14} />}
+                              </div>
+                              <div>
+                                <p className="text-sm font-medium leading-tight">{n.mensaje}</p>
+                                <p className="text-[10px] text-slate-400 mt-1">{format(new Date(n.fecha), 'PPp', { locale: es })}</p>
+                              </div>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-            )}
+            </div>
+          </div>
+
+          <div className="lg:hidden flex items-center space-x-4">
+            <div className="relative">
+              <button onClick={() => setShowNotifs(!showNotifs)} className="relative p-2 hover:bg-white/5 rounded-full transition-colors">
+                <Bell size={20} />
+                {unreadCount > 0 && (
+                  <span className="absolute top-0 right-0 w-4 h-4 bg-red-500 text-[8px] font-bold flex items-center justify-center rounded-full border-2 border-slate-950">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
+              <AnimatePresence>
+                {showNotifs && (
+                  <motion.div 
+                    initial={{ opacity: 0, y: 10, x: 20 }}
+                    animate={{ opacity: 1, y: 0, x: 0 }}
+                    exit={{ opacity: 0, y: 10, x: 20 }}
+                    className="absolute -right-2 mt-4 w-[calc(100vw-2rem)] max-w-[320px] bg-white rounded-2xl shadow-2xl overflow-hidden text-slate-900 border border-slate-100 z-[100]"
+                  >
+                    <div className="p-4 bg-slate-50 border-b border-slate-100 flex justify-between items-center">
+                      <span className="font-bold text-sm">Notificaciones</span>
+                      <button onClick={markAllAsRead} className="text-[10px] text-blue-600 font-bold hover:underline">Marcar leídas</button>
+                    </div>
+                    <div className="max-h-[350px] overflow-y-auto">
+                      {notificaciones.length === 0 ? (
+                        <div className="p-8 text-center text-slate-400 text-xs">No hay notificaciones</div>
+                      ) : (
+                        notificaciones.map(n => (
+                          <div key={n.id} className={`p-4 border-b border-slate-50 flex space-x-3 transition-colors hover:bg-slate-50 ${!n.leida ? 'bg-blue-50/50' : ''}`}>
+                            <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${n.tipo === 'nueva_renta' ? 'bg-blue-100 text-blue-600' : 'bg-emerald-100 text-emerald-600'}`}>
+                              {n.tipo === 'nueva_renta' ? <Package size={14} /> : <CheckCircle2 size={14} />}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs font-semibold text-slate-900 leading-tight mb-1">{n.mensaje}</p>
+                              <p className="text-[10px] text-slate-400 flex items-center">
+                                <Clock size={10} className="mr-1" />
+                                {format(new Date(n.fecha), 'PPp', { locale: es })}
+                              </p>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>
@@ -508,7 +539,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 overflow-x-hidden">
       <Navbar 
         setView={setView} 
         currentView={view} 
@@ -518,7 +549,7 @@ export default function App() {
         markAllAsRead={markAllAsRead}
       />
 
-      <main className="pb-32 lg:pb-0">
+      <main className="lg:pb-0">
         <AnimatePresence mode="wait">
           {view === 'client' ? (
             <motion.div key="client" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -541,7 +572,7 @@ export default function App() {
                 </div>
               </section>
 
-              <section id="nosotros" className="py-32 bg-white">
+              <section id="nosotros" className="py-32 bg-white overflow-hidden">
                 <div className="max-w-7xl mx-auto px-4">
                   <div className="grid lg:grid-cols-2 gap-20 items-center">
                     <div className="relative">
@@ -581,7 +612,7 @@ export default function App() {
                 </div>
               </section>
 
-              <section id="servicios" className="py-32 bg-slate-900 text-white">
+              <section id="servicios" className="py-32 bg-slate-900 text-white overflow-hidden">
                 <div className="max-w-7xl mx-auto px-4">
                   <div className="text-center mb-20">
                     <span className="text-amber-500 font-bold tracking-widest uppercase text-xs mb-4 block">Nuestras Soluciones</span>
@@ -610,7 +641,7 @@ export default function App() {
                 </div>
               </section>
 
-              <section id="agenda" className="py-32 bg-slate-50">
+              <section id="agenda" className="py-32 bg-slate-50 overflow-hidden">
                 <div>
                   <h2 className="text-4xl font-black mb-8">Agenda tu Fecha</h2>
                   <p className="text-slate-500 mb-12">Selecciona un día en el calendario y completa tus datos para recibir una cotización inmediata.</p>
@@ -641,7 +672,7 @@ export default function App() {
                   </form>
                 </div>
               </section>
-              <footer className="bg-slate-950 text-white py-20 border-t border-white/5">
+              <footer className="bg-slate-950 text-white pt-20 pb-40 lg:pb-20 border-t border-white/5">
                 <div className="max-w-7xl mx-auto px-4">
                   <div className="grid md:grid-cols-4 gap-12 mb-16">
                     <div className="col-span-2">
@@ -689,7 +720,7 @@ export default function App() {
               </footer>
             </motion.div>
           ) : (
-            <motion.div key="admin" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="p-8 max-w-7xl mx-auto">
+            <motion.div key="admin" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="p-8 pb-32 lg:pb-8 max-w-7xl mx-auto">
               {adminTab === 'dashboard' && <Dashboard />}
               {adminTab === 'rentas' && (
                 <TableSection 

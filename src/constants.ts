@@ -61,6 +61,7 @@ export const INITIAL_RENTAS: Renta[] = [
 ];
 
 export const INITIAL_NOTIFICACIONES: Notificacion[] = [
-  { id: 'n1', mensaje: 'Nueva solicitud de renta: Boda Arboledas', fecha: '2026-03-22T10:00:00Z', leida: false, tipo: 'nueva_renta' },
+  { id: 'n1', mensaje: '¡Nueva Renta! Boda Arboledas ha solicitado una Carpa Panorámica', fecha: new Date().toISOString(), leida: false, tipo: 'nueva_renta' },
   { id: 'n2', mensaje: 'Pago confirmado: Expo Industrial QRO', fecha: '2026-03-21T15:30:00Z', leida: true, tipo: 'pago' },
+  { id: 'n3', mensaje: 'Recordatorio: Montaje para XV Años Jardín inicia mañana', fecha: '2026-03-22T08:00:00Z', leida: false, tipo: 'nueva_renta' },
 ];
