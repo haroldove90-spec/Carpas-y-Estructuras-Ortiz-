@@ -1,4 +1,4 @@
-import { Renta, Servicio } from './types';
+import { Renta, Servicio, Cliente, Notificacion } from './types';
 
 export const SERVICIOS: Servicio[] = [
   {
@@ -24,10 +24,17 @@ export const SERVICIOS: Servicio[] = [
   },
 ];
 
+export const INITIAL_CLIENTES: Cliente[] = [
+  { id: 'c1', nombre: 'Boda Arboledas', email: 'contacto@arboledas.com', telefono: '5512345678', totalRentas: 1 },
+  { id: 'c2', nombre: 'Expo Industrial QRO', email: 'logistica@expoqro.mx', telefono: '4429876543', totalRentas: 1 },
+  { id: 'c3', nombre: 'XV Años Jardín', email: 'familia.garcia@gmail.com', telefono: '5566778899', totalRentas: 1 },
+];
+
 export const INITIAL_RENTAS: Renta[] = [
   {
     id: '1',
-    cliente: 'Boda Arboledas',
+    clienteId: 'c1',
+    clienteNombre: 'Boda Arboledas',
     servicio: 'Carpa Panorámica 20x30',
     fecha: '2026-03-24',
     estatus: 'Montaje',
@@ -35,7 +42,8 @@ export const INITIAL_RENTAS: Renta[] = [
   },
   {
     id: '2',
-    cliente: 'Expo Industrial QRO',
+    clienteId: 'c2',
+    clienteNombre: 'Expo Industrial QRO',
     servicio: 'Estructura Gran Formato',
     fecha: '2026-04-10',
     estatus: 'Confirmado',
@@ -43,10 +51,16 @@ export const INITIAL_RENTAS: Renta[] = [
   },
   {
     id: '3',
-    cliente: 'XV Años Jardín',
+    clienteId: 'c3',
+    clienteNombre: 'XV Años Jardín',
     servicio: 'Carpa Árabe con Iluminación',
     fecha: '2026-03-28',
     estatus: 'Pendiente',
     monto: 18000,
   },
+];
+
+export const INITIAL_NOTIFICACIONES: Notificacion[] = [
+  { id: 'n1', mensaje: 'Nueva solicitud de renta: Boda Arboledas', fecha: '2026-03-22T10:00:00Z', leida: false, tipo: 'nueva_renta' },
+  { id: 'n2', mensaje: 'Pago confirmado: Expo Industrial QRO', fecha: '2026-03-21T15:30:00Z', leida: true, tipo: 'pago' },
 ];

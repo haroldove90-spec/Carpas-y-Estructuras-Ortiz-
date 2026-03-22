@@ -1,10 +1,20 @@
+export interface Cliente {
+  id: string;
+  nombre: string;
+  email: string;
+  telefono: string;
+  totalRentas: number;
+}
+
 export interface Renta {
   id: string;
-  cliente: string;
+  clienteId: string;
+  clienteNombre: string;
   servicio: string;
   fecha: string;
-  estatus: 'Pendiente' | 'Confirmado' | 'Montaje' | 'Finalizado';
+  estatus: 'Pendiente' | 'Confirmado' | 'Montaje' | 'Finalizado' | 'Cancelado';
   monto: number;
+  notas?: string;
 }
 
 export interface Servicio {
@@ -13,4 +23,12 @@ export interface Servicio {
   descripcion: string;
   precioBase: number;
   icon: string;
+}
+
+export interface Notificacion {
+  id: string;
+  mensaje: string;
+  fecha: string;
+  leida: boolean;
+  tipo: 'nueva_renta' | 'pago' | 'alerta';
 }
