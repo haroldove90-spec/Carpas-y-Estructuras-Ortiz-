@@ -509,7 +509,7 @@ export default function App() {
               {/* Client View Content */}
               <section id="inicio" className="relative h-[85vh] bg-slate-950 flex items-center justify-center text-center text-white px-4 overflow-hidden">
                 <div className="absolute inset-0 opacity-40">
-                  <img src="https://picsum.photos/seed/event/1920/1080" alt="Hero" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                  <img src="https://carpasycubiertasortiz.com/2.jpg" alt="Hero" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/40 to-slate-950" />
                 </div>
                 <div className="relative max-w-4xl z-10">
@@ -530,7 +530,7 @@ export default function App() {
                   <div className="grid lg:grid-cols-2 gap-20 items-center">
                     <div className="relative">
                       <div className="absolute -top-10 -left-10 w-64 h-64 bg-blue-50 rounded-[4rem] -z-10" />
-                      <img src="https://picsum.photos/seed/team/800/1000" alt="Nosotros" className="rounded-[3rem] shadow-2xl" referrerPolicy="no-referrer" />
+                      <img src="https://carpasycubiertasortiz.com/4.jpg" alt="Nosotros" className="rounded-[3rem] shadow-2xl" referrerPolicy="no-referrer" />
                       <div className="absolute -bottom-10 -right-10 bg-slate-900 text-white p-10 rounded-[2.5rem] shadow-2xl max-w-xs border-b-4 border-amber-500">
                         <p className="text-4xl font-black text-amber-500 mb-2">15+</p>
                         <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Años de experiencia en el mercado mexicano</p>
